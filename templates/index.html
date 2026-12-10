@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrackSense | Smart Road Monitoring</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%235c1022'/%3E%3Cpath d='M6 24L11 4H17L22 24' stroke='%23fff' stroke-width='2.2' fill='none'/%3E%3Cpath d='M14 7v4l-1.8 3 3 2.5-1.6 3.5' stroke='%23fca5a5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <div class="sidebar-brand">
+            <a href="#beranda" class="brand-link">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M5 25L10.5 3H17.5L23 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 6.5V10.5M14 14L12.2 16.5L15.4 18.8L13.5 22.5" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 25H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>CrackSense</strong>
+                    <small>Smart Road Monitoring</small>
+                </span>
+            </a>
+
+            <button type="button"
+                    id="sidebarClose"
+                    class="icon-btn sidebar-close"
+                    aria-label="Tutup menu navigasi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#beranda" class="nav-item active" data-page="beranda">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                <span>Beranda</span>
+            </a>
+
+            <a href="#deteksi" class="nav-item" data-page="deteksi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+                <span>Deteksi Retakan</span>
+            </a>
+
+            <a href="#video" class="nav-item" data-page="video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/>
+                    <path d="M16 10l5-3v10l-5-3v-4z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                <span>Analisis Video</span>
+            </a>
+
+            <a href="#kamera" class="nav-item" data-page="kamera">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 8a2 2 0 0 1 2-2h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+                <span>Real-time Kamera</span>
+            </a>
+
+            <a href="#evaluasi" class="nav-item" data-page="evaluasi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3L3 7.5 12 12l9-4.5L12 3z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    <path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Evaluasi Dataset</span>
+            </a>
+
+            <a href="#tentang" class="nav-item" data-page="tentang">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/>
+                    <path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <span>Tentang</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="engine-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <div>
+                    <strong>Classical DIP Engine</strong>
+                    <small>OpenCV · NumPy · Meijering V8</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="workspace">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button"
+                        id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Buka menu navigasi"
+                        aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+                <div class="topbar-breadcrumb" id="topbarTitle">Beranda</div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="topbar-chip">Pengolahan Citra Digital</span>
+                <a href="#kamera" class="btn btn-primary btn-sm">Buka Kamera</a>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <!-- ========================================== -->
+            <!-- PAGE 1: BERANDA                            -->
+            <!-- ========================================== -->
+            <section id="beranda" class="page active">
+                <div class="hero-panel">
+                    <div class="hero-copy">
+                        <span class="badge badge-maroon">Pengolahan Citra Klasik · Non-Deep Learning</span>
+                        <h1>Pemantauan dan Deteksi Retakan Jalan Berbasis Citra Digital</h1>
+                        <p>
+                            CrackSense mendeteksi lokasi retakan permukaan jalan, menandai area kerusakan
+                            dengan bounding box, serta mengestimasi tingkat keparahan secara kuantitatif pada
+                            foto statis, rekaman video, maupun kamera real-time.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#deteksi" class="btn btn-primary">Analisis Foto Jalan</a>
+                            <a href="#video" class="btn btn-outline">Upload Video Jalan</a>
+                            <a href="#kamera" class="btn btn-soft">Mulai Kamera Live</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="hero-stat-card">
+                            <span class="hero-stat-label">Pipeline Inti</span>
+                            <strong>5 Tahap Klasik</strong>
+                            <small>Akuisisi · Preprocessing · Segmentasi · Morfologi · Evaluasi</small>
+                        </div>
+                        <div class="hero-stat-card">
+                            <span class="hero-stat-label">Mode Inspeksi</span>
+                            <strong>Foto, Video &amp; Live</strong>
+                            <small>Meijering V8 untuk presisi, OpenCV Black-Hat untuk real-time</small>
+                        </div>
+                        <div class="hero-stat-card">
+                            <span class="hero-stat-label">Validasi Dataset</span>
+                            <strong>CrackForest (30 Citra)</strong>
+                            <small>Precision, Recall, F1-Score, IoU, dan MSE</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Modul Inspeksi</h2>
+                    <p>Pilih jenis masukan sesuai skenario pengujian atau demonstrasi.</p>
+                </div>
+
+                <div class="module-grid">
+                    <a href="#deteksi" class="module-card">
+                        <div class="module-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.75"/>
+                            </svg>
+                        </div>
+                        <h3>Deteksi Retakan Foto</h3>
+                        <p>
+                            Unggah foto jalan untuk melihat 7 tahapan pengolahan citra (Grayscale hingga Skeleton),
+                            bounding box per retakan, serta evaluasi langsung dengan ground truth.
+                        </p>
+                        <span class="module-link">Buka modul deteksi</span>
+                    </a>
+
+                    <a href="#video" class="module-card">
+                        <div class="module-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/>
+                                <path d="M16 10l5-3v10l-5-3v-4z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Analisis Rekaman Video</h3>
+                        <p>
+                            Unggah video jalan (MP4/WebM/AVI) untuk mendeteksi retakan frame demi frame,
+                            menghasilkan video teranotasi kotak, grafik timeline, dan snapshot kerusakan terparah.
+                        </p>
+                        <span class="module-link">Buka analisis video</span>
+                    </a>
+
+                    <a href="#kamera" class="module-card">
+                        <div class="module-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 8a2 2 0 0 1 2-2h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                                <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.75"/>
+                            </svg>
+                        </div>
+                        <h3>Kamera Real-time</h3>
+                        <p>
+                            Arahkan webcam atau kamera perangkat ke permukaan jalan untuk melihat kotak
+                            retakan, luas area, dan indikator tingkat keparahan secara langsung.
+                        </p>
+                        <span class="module-link">Buka kamera live</span>
+                    </a>
+
+                    <a href="#evaluasi" class="module-card">
+                        <div class="module-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 3L3 7.5 12 12l9-4.5L12 3z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                                <path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Evaluasi Dataset</h3>
+                        <p>
+                            Tinjau performa algoritma Meijering V8 pada 30 citra uji dataset CrackForest
+                            lengkap dengan grafik F1-Score, tabel per gambar, dan kasus terbaik/terendah.
+                        </p>
+                        <span class="module-link">Lihat dashboard evaluasi</span>
+                    </a>
+                </div>
+
+                <!-- PEMETAAN MATERI KULIAH -->
+                <div class="card syllabus-card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Pemetaan Pipeline terhadap Materi Pengolahan Citra</h2>
+                            <p>Ringkasan keterkaitan setiap tahapan sistem dengan modul perkuliahan.</p>
+                        </div>
+                    </div>
+                    <div class="syllabus-grid">
+                        <div class="syllabus-item">
+                            <span class="step-num">01</span>
+                            <div>
+                                <strong>Akuisisi &amp; Road ROI</strong>
+                                <p>Input foto, video MP4, atau stream kamera; masker trapesium memfokuskan deteksi ke aspal.</p>
+                            </div>
+                        </div>
+                        <div class="syllabus-item">
+                            <span class="step-num">02</span>
+                            <div>
+                                <strong>Preprocessing &amp; Warna (P02–P04)</strong>
+                                <p>Grayscale, Gaussian Blur, CLAHE, dan filter ruang warna HSV untuk menekan marka putih/glare.</p>
+                            </div>
+                        </div>
+                        <div class="syllabus-item">
+                            <span class="step-num">03</span>
+                            <div>
+                                <strong>Ekstraksi &amp; Segmentasi (P07)</strong>
+                                <p>Meijering Ridge Filter V8 (Hessian) untuk foto dan Multi-scale Black-Hat + Percentile Thresholding.</p>
+                            </div>
+                        </div>
+                        <div class="syllabus-item">
+                            <span class="step-num">04</span>
+                            <div>
+                                <strong>Morfologi &amp; Bounding Box (P10)</strong>
+                                <p>Opening, Closing, Skeletonization (thinning), serta pengelompokan klaster kotak retakan.</p>
+                            </div>
+                        </div>
+                        <div class="syllabus-item">
+                            <span class="step-num">05</span>
+                            <div>
+                                <strong>Metrik Evaluasi Gambar (P05)</strong>
+                                <p>Pengukuran kuantitatif Precision, Recall, F1-Score, IoU, MSE, serta luas &amp; tingkat keretakan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- PAGE 2: DETEKSI RETAKAN (FOTO STATIS)      -->
+            <!-- ========================================== -->
+            <section id="deteksi" class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>Hasil Deteksi Retakan</h1>
+                        <p id="detectSubtitle">Analisis kerusakan permukaan jalan menggunakan metode Meijering V8</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <button type="button" id="toggleConfigBtn" class="btn btn-soft btn-sm">
+                            Sembunyikan Panel Input
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PANEL INPUT & PARAMETER -->
+                <div class="card config-card" id="imageConfigPanel">
+                    <div class="config-top-row">
+                        <div class="segmented-control" role="radiogroup" aria-label="Mode deteksi foto">
+                            <label class="segment active" id="automaticCard">
+                                <input type="radio" name="detectionMode" value="automatic" checked>
+                                <span>Deteksi Otomatis</span>
+                            </label>
+                            <label class="segment" id="evaluationCard">
+                                <input type="radio" name="detectionMode" value="evaluation">
+                                <span>Deteksi + Evaluasi Ground Truth</span>
+                            </label>
+                        </div>
+
+                        <div class="method-select-wrap">
+                            <label for="detectMethod">Metode</label>
+                            <select id="detectMethod" class="select-input">
+                                <option value="meijering" selected>Meijering V8 (Presisi · Foto)</option>
+                                <option value="fast_classical">Fast Classical (CLAHE + Black-Hat)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- CONTOH CEPAT DATASET -->
+                    <div class="samples-strip" id="samplesStrip" hidden>
+                        <span class="samples-label">Coba sampel cepat:</span>
+                        <div class="samples-list" id="samplesList"></div>
+                    </div>
+
+                    <div class="upload-and-params">
+                        <!-- DROP ZONE -->
+                        <div class="upload-col">
+                            <div class="drop-zone" id="dropZone">
+                                <div class="drop-icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 16V6m0 0l-4 4m4-4l4 4M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <strong>Tarik &amp; lepas foto jalan ke sini</strong>
+                                <p>Format JPG, JPEG, PNG, atau WEBP (maks. 10 MB)</p>
+                                <label for="imageInput" class="btn btn-primary btn-sm">Pilih Foto Jalan</label>
+                                <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+                            </div>
+
+                            <div class="file-chip" id="previewBox" hidden>
+                                <img id="previewImage" alt="Pratinjau foto jalan">
+                                <div class="file-chip-meta">
+                                    <strong id="fileName"></strong>
+                                    <span id="fileSize"></span>
+                                </div>
+                                <button type="button" id="removeImage" class="btn btn-soft btn-sm">Hapus</button>
+                            </div>
+
+                            <!-- GROUND TRUTH OPSIONAL -->
+                            <div id="groundTruthSection" class="gt-box" hidden>
+                                <div class="gt-row">
+                                    <div>
+                                        <strong>File Ground Truth (.MAT / .PNG / .JPG)</strong>
+                                        <small>Resolusi harus sama dengan foto jalan.</small>
+                                    </div>
+                                    <label for="groundTruthInput" class="btn btn-soft btn-sm">Pilih Ground Truth</label>
+                                    <input type="file" id="groundTruthInput" accept=".png,.jpg,.jpeg,.mat" hidden>
+                                </div>
+                                <div id="gtFileInfo" class="gt-selected" hidden>
+                                    <span id="gtFileName"></span>
+                                    <button type="button" id="removeGT" class="btn btn-soft btn-xs">Hapus</button>
+                                </div>
+                                <label class="check-row">
+                                    <input type="checkbox" id="invertGroundTruth">
+                                    <span>Balik warna mask ground truth (hitam = retakan)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SLIDER & TOGGLE -->
+                        <div class="params-col">
+                            <div class="param-row">
+                                <label for="percentile">
+                                    <span>Selektivitas Persentil</span>
+                                    <strong id="percentileValue" class="tabular">98</strong>
+                                </label>
+                                <input type="range" id="percentile" min="90" max="99" value="98">
+                            </div>
+
+                            <div class="param-row">
+                                <label for="minArea">
+                                    <span>Minimum Luas Komponen (px)</span>
+                                    <strong id="minAreaValue" class="tabular">20</strong>
+                                </label>
+                                <input type="range" id="minArea" min="1" max="150" value="20">
+                            </div>
+
+                            <div class="toggle-stack">
+                                <label class="check-row">
+                                    <input type="checkbox" id="imageDrawBoxes" checked>
+                                    <span>Tampilkan bounding box &amp; label area retakan</span>
+                                </label>
+
+                                <label class="check-row">
+                                    <input type="checkbox" id="imageUseRoi">
+                                    <span>Aktifkan Road ROI (untuk foto jalan raya perspektif)</span>
+                                </label>
+                            </div>
+
+                            <div class="param-row" id="imageRoiTopRow" hidden>
+                                <label for="imageRoiTop">
+                                    <span>Batas Horizon ROI (%)</span>
+                                    <strong id="imageRoiTopValue" class="tabular">42%</strong>
+                                </label>
+                                <input type="range" id="imageRoiTop" min="15" max="70" value="42">
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-full" id="detectBtn" disabled>
+                                Mulai Analisis Retakan
+                            </button>
+
+                            <div id="detectStatus" class="status-box" role="status" aria-live="polite" hidden></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HASIL DETEKSI (LAYOUT DASHBOARD SEPERTI MOCKUP) -->
+                <div id="results" hidden>
+                    <div class="inspection-grid">
+                        <!-- KIRI: VISUAL UTAMA -->
+                        <div class="card stage-card">
+                            <div class="stage-head">
+                                <div class="stage-tabs" role="tablist" aria-label="Tampilan gambar">
+                                    <button type="button" class="stage-tab active" data-view="after" id="viewAfterBtn">
+                                        Hasil Deteksi
+                                    </button>
+                                    <button type="button" class="stage-tab" data-view="before" id="viewBeforeBtn">
+                                        Gambar Asli
+                                    </button>
+                                </div>
+                                <div class="stage-actions">
+                                    <span class="meta-pill" id="resultMethodPill">Meijering V8</span>
+                                    <a href="#" id="downloadResult" class="btn btn-soft btn-xs" download="cracksense_detection.png">
+                                        Unduh PNG
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="stage-viewport">
+                                <img id="detectedResult" alt="Hasil deteksi retakan jalan dengan bounding box">
+                                <img id="originalResult" alt="Gambar jalan asli" hidden>
+                            </div>
+                        </div>
+
+                        <!-- KANAN: RINGKASAN ANALISIS + TINGKAT KERETAKAN -->
+                        <div class="summary-stack">
+                            <div class="card summary-card">
+                                <h2 class="card-title">Ringkasan Analisis</h2>
+                                <div class="kpi-list">
+                                    <div class="kpi-row">
+                                        <div class="kpi-label">
+                                            <span class="kpi-icon" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                                                </svg>
+                                            </span>
+                                            <span>Jumlah Retakan</span>
+                                        </div>
+                                        <strong id="statBoxes" class="tabular">0</strong>
+                                    </div>
+
+                                    <div class="kpi-row">
+                                        <div class="kpi-label">
+                                            <span class="kpi-icon" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M12 3L3 7.5 12 12l9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                                                </svg>
+                                            </span>
+                                            <span>Total Area Retakan</span>
+                                        </div>
+                                        <strong id="statPixels" class="tabular">0 px</strong>
+                                    </div>
+
+                                    <div class="kpi-row">
+                                        <div class="kpi-label">
+                                            <span class="kpi-icon" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/>
+                                                    <path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                                </svg>
+                                            </span>
+                                            <span>Persentase Area</span>
+                                        </div>
+                                        <strong id="statPercent" class="tabular">0.00%</strong>
+                                    </div>
+
+                                    <div class="kpi-row">
+                                        <div class="kpi-label">
+                                            <span class="kpi-icon" aria-hidden="true">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                    <circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.75"/>
+                                                    <path d="M12 9v4l2.5 1.5M9.5 3h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                                                </svg>
+                                            </span>
+                                            <span>Waktu Pemrosesan</span>
+                                        </div>
+                                        <strong id="statTime" class="tabular">0.00 s</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card severity-card severity-neutral" id="severityPanel">
+                                <div class="severity-head">
+                                    <h3>Tingkat Keretakan</h3>
+                                    <span class="severity-badge" id="severityLabel">Belum Dianalisis</span>
+                                </div>
+
+                                <div class="severity-meter-row">
+                                    <div class="severity-track">
+                                        <div class="severity-fill" id="severityProgress"></div>
+                                    </div>
+                                    <strong id="severityPercent" class="tabular">0.00%</strong>
+                                </div>
+
+                                <p id="severityDescription" class="severity-note"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAHAPAN PENGOLAHAN CITRA (7-STEP FILMSTRIP SEPERTI MOCKUP) -->
+                    <div class="card pipeline-card">
+                        <div class="card-head">
+                            <div>
+                                <h2>Tahapan Pengolahan Citra</h2>
+                                <p>Klik gambar mana pun untuk memperbesar pratinjau saat presentasi.</p>
+                            </div>
+                        </div>
+
+                        <div class="pipeline-strip">
+                            <button type="button" class="stage-thumb" data-stage-label="Original">
+                                <img id="thumbOriginal" alt="Citra asli">
+                                <span>Original</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Grayscale">
+                                <img id="grayResult" alt="Grayscale">
+                                <span>Grayscale</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Filter Response">
+                                <img id="meijeringResult" alt="Filter response">
+                                <span id="stageFilterLabel">Meijering V8</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Threshold">
+                                <img id="thresholdResult" alt="Thresholding">
+                                <span>Threshold</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Mask Morfologi">
+                                <img id="maskResult" alt="Mask retakan">
+                                <span>Mask</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Skeleton">
+                                <img id="skeletonResult" alt="Skeleton retakan">
+                                <span>Skeleton</span>
+                            </button>
+                            <span class="stage-arrow" aria-hidden="true">→</span>
+                            <button type="button" class="stage-thumb" data-stage-label="Hasil Deteksi">
+                                <img id="thumbResult" alt="Hasil deteksi akhir">
+                                <span>Hasil Deteksi</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DETAIL KUANTITATIF & DAFTAR KOTAK -->
+                    <div class="detail-grid">
+                        <div class="card">
+                            <h3 class="card-title">Detail Morfologi &amp; Kerangka</h3>
+                            <div class="mini-stats">
+                                <div class="mini-stat">
+                                    <span>Segmen Terhubung</span>
+                                    <strong id="jumlahSegmen" class="tabular">0</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Panjang Skeleton</span>
+                                    <strong id="panjangTotal" class="tabular">0 px</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Segmen Terpanjang</span>
+                                    <strong id="segmenTerpanjang" class="tabular">0 px</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span>Area Analisis</span>
+                                    <strong id="statTotal" class="tabular">0 px</strong>
+                                </div>
+                            </div>
+                            <p id="interpretasiRetakan" class="muted-copy"></p>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title">Daftar Klaster Retakan (Bounding Box)</h3>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Posisi (x, y)</th>
+                                            <th>Ukuran (w × h)</th>
+                                            <th>Luas</th>
+                                            <th>Tingkat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="imageBoxesBody">
+                                        <tr><td colspan="5" class="empty-cell">Belum ada klaster retakan terdeteksi.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EVALUASI LANGSUNG (OPSIONAL) -->
+                    <div id="liveEvaluationResults" class="card eval-live-card" hidden>
+                        <div class="card-head">
+                            <div>
+                                <h2>Hasil Evaluasi Ground Truth</h2>
+                                <p>Perbandingan piksel antara mask prediksi dan anotasi acuan.</p>
+                            </div>
+                            <a id="downloadEvaluation" href="#" download="cracksense_evaluation.png" class="btn btn-soft btn-sm">
+                                Unduh Overlay Evaluasi
+                            </a>
+                        </div>
+
+                        <div class="eval-metrics-row">
+                            <div class="metric-tile"><span>Precision</span><strong id="livePrecision" class="tabular">0%</strong></div>
+                            <div class="metric-tile"><span>Recall</span><strong id="liveRecall" class="tabular">0%</strong></div>
+                            <div class="metric-tile"><span>F1-Score</span><strong id="liveF1" class="tabular">0%</strong></div>
+                            <div class="metric-tile"><span>IoU</span><strong id="liveIoU" class="tabular">0%</strong></div>
+                            <div class="metric-tile"><span>MSE</span><strong id="liveMSE" class="tabular">0.0000</strong></div>
+                        </div>
+
+                        <div class="eval-compare-3">
+                            <figure class="eval-fig">
+                                <img id="gtResult" alt="Mask ground truth">
+                                <figcaption>Ground Truth</figcaption>
+                            </figure>
+                            <figure class="eval-fig">
+                                <img id="evaluationOverlay" alt="Overlay TP FP FN">
+                                <figcaption>Overlay TP / FP / FN</figcaption>
+                            </figure>
+                            <figure class="eval-fig">
+                                <img id="classificationMask" alt="Mask klasifikasi warna">
+                                <figcaption>Mask Klasifikasi</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="eval-legend">
+                            <span><i class="dot green"></i> True Positive: <strong id="liveTP" class="tabular">0</strong></span>
+                            <span><i class="dot red"></i> False Positive: <strong id="liveFP" class="tabular">0</strong></span>
+                            <span><i class="dot blue"></i> False Negative: <strong id="liveFN" class="tabular">0</strong></span>
+                        </div>
+                        <p id="liveEvaluationInterpretation" class="muted-copy"></p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- PAGE 3: ANALISIS VIDEO                     -->
+            <!-- ========================================== -->
+            <section id="video" class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>Analisis Video Jalan</h1>
+                        <p>Upload rekaman video jalanan untuk mendeteksi retakan frame demi frame dengan bounding box.</p>
+                    </div>
+                </div>
+
+                <div class="card config-card">
+                    <div class="upload-and-params">
+                        <div class="upload-col">
+                            <div class="drop-zone" id="videoDropZone">
+                                <div class="drop-icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/>
+                                        <path d="M16 10l5-3v10l-5-3v-4z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <strong>Tarik &amp; lepas file video jalan ke sini</strong>
+                                <p>Format MP4, WEBM, AVI, atau MOV (maks. 100 MB)</p>
+                                <label for="videoInput" class="btn btn-primary btn-sm">Pilih File Video</label>
+                                <input type="file" id="videoInput" accept=".mp4,.webm,.avi,.mov,.mkv,video/*" hidden>
+                            </div>
+
+                            <div class="file-chip" id="videoFileChip" hidden>
+                                <div class="file-icon-box" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <polygon points="8,5 19,12 8,19" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <div class="file-chip-meta">
+                                    <strong id="videoFileName"></strong>
+                                    <span id="videoFileSize"></span>
+                                </div>
+                                <button type="button" id="removeVideoBtn" class="btn btn-soft btn-sm">Hapus</button>
+                            </div>
+
+                            <div class="progress-panel" id="videoProgressPanel" hidden>
+                                <div class="progress-head">
+                                    <span id="videoProgressStage">Memproses video...</span>
+                                    <strong id="videoProgressPct" class="tabular">0%</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="videoProgressBar"></div>
+                                </div>
+                                <small id="videoProgressDetail">Menyiapkan pipeline pengolahan citra klasik...</small>
+                            </div>
+                        </div>
+
+                        <div class="params-col">
+                            <div class="param-row">
+                                <label for="videoPercentile">
+                                    <span>Selektivitas Persentil</span>
+                                    <strong id="videoPercentileValue" class="tabular">97</strong>
+                                </label>
+                                <input type="range" id="videoPercentile" min="90" max="99" value="97">
+                            </div>
+
+                            <div class="param-row">
+                                <label for="videoMinArea">
+                                    <span>Minimum Luas Retakan (px)</span>
+                                    <strong id="videoMinAreaValue" class="tabular">25</strong>
+                                </label>
+                                <input type="range" id="videoMinArea" min="5" max="150" value="25">
+                            </div>
+
+                            <div class="param-row">
+                                <label for="videoSensitivity">
+                                    <span>Ambang Noise Minimum</span>
+                                    <strong id="videoSensitivityValue" class="tabular">18</strong>
+                                </label>
+                                <input type="range" id="videoSensitivity" min="8" max="45" value="18">
+                            </div>
+
+                            <div class="param-row">
+                                <label for="videoRoiTop">
+                                    <span>Batas Horizon ROI Jalan (%)</span>
+                                    <strong id="videoRoiTopValue" class="tabular">42%</strong>
+                                </label>
+                                <input type="range" id="videoRoiTop" min="15" max="70" value="42">
+                            </div>
+
+                            <div class="toggle-stack">
+                                <label class="check-row">
+                                    <input type="checkbox" id="videoUseRoi" checked>
+                                    <span>Aktifkan Road ROI (fokus area aspal)</span>
+                                </label>
+                                <label class="check-row">
+                                    <input type="checkbox" id="videoDrawBoxes" checked>
+                                    <span>Tampilkan bounding box &amp; label kerusakan</span>
+                                </label>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-full" id="analyzeVideoBtn" disabled>
+                                Mulai Analisis Video
+                            </button>
+
+                            <div id="videoStatus" class="status-box" role="status" aria-live="polite" hidden></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HASIL VIDEO -->
+                <div id="videoResults" hidden>
+                    <div class="inspection-grid">
+                        <div class="card stage-card">
+                            <div class="stage-head">
+                                <strong>Video Hasil Deteksi (Teranotasi)</strong>
+                                <div class="stage-actions">
+                                    <span class="meta-pill" id="videoResMeta">—</span>
+                                    <a href="#" id="videoDownloadBtn" class="btn btn-primary btn-xs" download>
+                                        Unduh MP4
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="video-player-wrap">
+                                <video id="annotatedVideoPlayer" controls playsinline preload="metadata"></video>
+                            </div>
+                        </div>
+
+                        <div class="summary-stack">
+                            <div class="card summary-card">
+                                <h2 class="card-title">Ringkasan Analisis Video</h2>
+                                <div class="kpi-list">
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Durasi / Frame Dianalisis</span>
+                                        <strong id="vidDuration" class="tabular">0 s</strong>
+                                    </div>
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Rata-rata Retakan / Frame</span>
+                                        <strong id="vidAvgBoxes" class="tabular">0</strong>
+                                    </div>
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Puncak Retakan (Maks.)</span>
+                                        <strong id="vidMaxBoxes" class="tabular">0</strong>
+                                    </div>
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Rata-rata Area Retakan</span>
+                                        <strong id="vidAvgPct" class="tabular">0.00%</strong>
+                                    </div>
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Puncak Area Kerusakan</span>
+                                        <strong id="vidMaxPct" class="tabular">0.00%</strong>
+                                    </div>
+                                    <div class="kpi-row">
+                                        <span class="kpi-label">Waktu Pemrosesan</span>
+                                        <strong id="vidProcTime" class="tabular">0.0 s</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card severity-card severity-neutral" id="videoSeverityPanel">
+                                <div class="severity-head">
+                                    <h3>Tingkat Keretakan Video</h3>
+                                    <span class="severity-badge" id="videoSeverityLabel">—</span>
+                                </div>
+                                <div class="severity-meter-row">
+                                    <div class="severity-track">
+                                        <div class="severity-fill" id="videoSeverityProgress"></div>
+                                    </div>
+                                    <strong id="videoSeverityPercent" class="tabular">0.00%</strong>
+                                </div>
+                                <p id="videoSeverityDesc" class="severity-note"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="card">
+                            <h3 class="card-title">Grafik Kerusakan Sepanjang Video (% Area vs Detik)</h3>
+                            <div id="videoTimelineChart" class="chart-box"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-head compact">
+                                <div>
+                                    <h3 class="card-title">Frame Kerusakan Terparah</h3>
+                                    <p id="peakFrameMeta" class="muted-small">—</p>
+                                </div>
+                            </div>
+                            <div class="peak-frame-box">
+                                <img id="peakFrameImage" alt="Frame video dengan kerusakan tertinggi">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- PAGE 4: REAL-TIME KAMERA                   -->
+            <!-- ========================================== -->
+            <section id="kamera" class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>Deteksi Real-time Kamera</h1>
+                        <p>Arahkan kamera ke permukaan jalan untuk mendeteksi retakan dan tingkat keparahan secara langsung.</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <span class="live-indicator" id="liveBadge">
+                            <span class="live-dot" aria-hidden="true"></span>
+                            <span id="liveBadgeText">Kamera Nonaktif</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- KONTROL KAMERA -->
+                <div class="card camera-toolbar">
+                    <div class="camera-toolbar-left">
+                        <label for="cameraSelect" class="sr-only">Pilih perangkat kamera</label>
+                        <select id="cameraSelect" class="select-input">
+                            <option value="">Kamera Default (Otomatis)</option>
+                        </select>
+                        <button type="button" id="startCameraBtn" class="btn btn-primary">
+                            Nyalakan Kamera
+                        </button>
+                        <button type="button" id="stopCameraBtn" class="btn btn-danger" disabled>
+                            Hentikan
+                        </button>
+                        <button type="button" id="snapshotCameraBtn" class="btn btn-soft" disabled>
+                            Ambil Snapshot
+                        </button>
+                    </div>
+                    <div class="camera-toolbar-right">
+                        <label class="check-row inline">
+                            <input type="checkbox" id="camUseRoi" checked>
+                            <span>Road ROI</span>
+                        </label>
+                        <label class="check-row inline">
+                            <input type="checkbox" id="camDrawBoxes" checked>
+                            <span>Bounding Box</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="cameraStatus" class="status-box" role="status" aria-live="polite" hidden></div>
+
+                <!-- STAGE KAMERA + RINGKASAN LIVE -->
+                <div class="inspection-grid">
+                    <div class="card stage-card">
+                        <div class="stage-head">
+                            <strong>Tampilan Deteksi Langsung</strong>
+                            <div class="stage-actions">
+                                <span class="meta-pill tabular" id="camFpsPill">0.0 FPS</span>
+                                <span class="meta-pill tabular" id="camLatencyPill">0 ms</span>
+                            </div>
+                        </div>
+
+                        <div class="camera-stage" id="cameraStage">
+                            <div class="camera-empty" id="cameraEmptyState">
+                                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M4 8a2 2 0 0 1 2-2h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                <strong>Kamera belum aktif</strong>
+                                <p>Klik <em>Nyalakan Kamera</em> dan izinkan akses kamera pada browser untuk mulai mendeteksi retakan jalan.</p>
+                            </div>
+
+                            <!-- Video sumber tersembunyi untuk capture frame ke canvas -->
+                            <video id="cameraRawVideo" autoplay playsinline muted hidden></video>
+                            <canvas id="cameraCaptureCanvas" hidden></canvas>
+
+                            <!-- Output frame teranotasi dari backend klasik -->
+                            <img id="cameraAnnotatedFeed" alt="Live feed deteksi retakan jalan" hidden>
+                        </div>
+                    </div>
+
+                    <div class="summary-stack">
+                        <div class="card summary-card">
+                            <h2 class="card-title">Ringkasan Real-time</h2>
+                            <div class="kpi-list">
+                                <div class="kpi-row">
+                                    <span class="kpi-label">Jumlah Retakan</span>
+                                    <strong id="camBoxesCount" class="tabular">0</strong>
+                                </div>
+                                <div class="kpi-row">
+                                    <span class="kpi-label">Total Area Retakan</span>
+                                    <strong id="camPixels" class="tabular">0 px</strong>
+                                </div>
+                                <div class="kpi-row">
+                                    <span class="kpi-label">Persentase Area</span>
+                                    <strong id="camPercent" class="tabular">0.00%</strong>
+                                </div>
+                                <div class="kpi-row">
+                                    <span class="kpi-label">Latensi Backend</span>
+                                    <strong id="camLatency" class="tabular">0 ms</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card severity-card severity-neutral" id="camSeverityPanel">
+                            <div class="severity-head">
+                                <h3>Tingkat Keretakan</h3>
+                                <span class="severity-badge" id="camSeverityLabel">Menunggu</span>
+                            </div>
+                            <div class="severity-meter-row">
+                                <div class="severity-track">
+                                    <div class="severity-fill" id="camSeverityProgress"></div>
+                                </div>
+                                <strong id="camSeverityPercent" class="tabular">0.00%</strong>
+                            </div>
+                            <p id="camSeverityDesc" class="severity-note">Nyalakan kamera untuk memulai pembacaan kondisi jalan.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title">Kalibrasi Live</h3>
+                            <div class="param-row">
+                                <label for="camPercentile">
+                                    <span>Selektivitas</span>
+                                    <strong id="camPercentileValue" class="tabular">97</strong>
+                                </label>
+                                <input type="range" id="camPercentile" min="90" max="99" value="97">
+                            </div>
+                            <div class="param-row">
+                                <label for="camSensitivity">
+                                    <span>Ambang Noise Minimum</span>
+                                    <strong id="camSensitivityValue" class="tabular">18</strong>
+                                </label>
+                                <input type="range" id="camSensitivity" min="8" max="45" value="18">
+                            </div>
+                            <div class="param-row">
+                                <label for="camRoiTop">
+                                    <span>Batas Horizon ROI (%)</span>
+                                    <strong id="camRoiTopValue" class="tabular">40%</strong>
+                                </label>
+                                <input type="range" id="camRoiTop" min="15" max="70" value="40">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAFTAR RETAKAN LIVE -->
+                <div class="card">
+                    <h3 class="card-title">Objek Retakan Terdeteksi (Frame Saat Ini)</h3>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Koordinat (x, y)</th>
+                                    <th>Dimensi (w × h)</th>
+                                    <th>Luas Piksel</th>
+                                    <th>Keparahan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="camBoxesBody">
+                                <tr><td colspan="5" class="empty-cell">Menunggu frame kamera...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- PAGE 5: EVALUASI DATASET CRACKFOREST       -->
+            <!-- ========================================== -->
+            <section id="evaluasi" class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>Evaluasi Dataset CrackForest</h1>
+                        <p id="evaluationCount">Ringkasan performa offline algoritma Meijering V8 terhadap ground truth.</p>
+                    </div>
+                    <div class="page-head-actions">
+                        <button type="button" class="btn btn-soft btn-sm" id="downloadCSV">Unduh CSV</button>
+                    </div>
+                </div>
+
+                <div id="evaluationStatus" class="status-box" role="status">Memuat data evaluasi...</div>
+
+                <div id="evaluationContent" hidden>
+                    <div class="eval-metrics-row four-col">
+                        <div class="metric-tile"><span>Precision Rata-rata</span><strong id="metricPrecision" class="tabular">—</strong></div>
+                        <div class="metric-tile"><span>Recall Rata-rata</span><strong id="metricRecall" class="tabular">—</strong></div>
+                        <div class="metric-tile"><span>F1-Score Rata-rata</span><strong id="metricF1" class="tabular">—</strong></div>
+                        <div class="metric-tile"><span>IoU Rata-rata</span><strong id="metricIoU" class="tabular">—</strong></div>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="card">
+                            <h3 class="card-title">Perbandingan Metrik Rata-rata</h3>
+                            <div id="averageBars"></div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Distribusi F1-Score per Gambar</h3>
+                            <div id="f1Chart" class="chart-box"></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="card">
+                            <div class="card-head compact">
+                                <span class="badge badge-green">Performa Terbaik</span>
+                                <h3 id="bestTitle" class="card-title"></h3>
+                            </div>
+                            <div class="eval-showcase-img">
+                                <img id="bestImage" alt="Hasil evaluasi terbaik">
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-head compact">
+                                <span class="badge badge-amber">Performa Terendah</span>
+                                <h3 id="worstTitle" class="card-title"></h3>
+                            </div>
+                            <div class="eval-showcase-img">
+                                <img id="worstImage" alt="Hasil evaluasi terendah">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Tabel Hasil per Citra</h3>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Gambar</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>IoU</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="evaluationRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- PAGE 6: TENTANG SISTEM                     -->
+            <!-- ========================================== -->
+            <section id="tentang" class="page">
+                <div class="page-head">
+                    <div>
+                        <h1>Tentang CrackSense</h1>
+                        <p>Arsitektur sistem pengolahan citra digital klasik untuk pemantauan kerusakan jalan.</p>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="card">
+                        <h2 class="card-title">Engine 1 — Meijering Ridge Filter V8 (Mode Foto &amp; Evaluasi)</h2>
+                        <p class="prose">
+                            Digunakan untuk analisis gambar statis berpresisi tinggi. Filter Meijering memanfaatkan
+                            eigenvalue matriks Hessian multi-skala (<em>sigma = 2, 3, 4</em>) untuk menonjolkan struktur
+                            garis gelap memanjang seperti retakan aspal, dilanjutkan dengan thresholding persentil,
+                            penghapusan komponen noise, skeletonization (thinning), serta pengelompokan klaster bounding box.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Engine 2 — Fast Classical OpenCV (Mode Video &amp; Live Kamera)</h2>
+                        <p class="prose">
+                            Dirancang agar pemrosesan tetap berjalan cepat (real-time CPU) tanpa meninggalkan pendekatan
+                            pengolahan citra klasik. Tahapannya menggabungkan Road ROI trapesium, Gaussian Blur (P02),
+                            CLAHE (P03), penekanan marka putih/kuning di ruang warna HSV (P04), Multi-scale Morphological
+                            Black-Hat (P10), Thresholding adaptif (P07), dan Morphological Closing untuk bounding box.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Catatan Akademis &amp; Batasan Eksperimental</h2>
+                    <p class="prose">
+                        Estimasi kategori <strong>Ringan (&le; 1,5%)</strong>, <strong>Sedang (1,5%–4,0%)</strong>,
+                        dan <strong>Tinggi (&gt; 4,0%)</strong> dihitung dari proporsi piksel kandidat retakan
+                        terhadap luas area analisis (atau luas zona Road ROI ketika aktif). Klasifikasi ini merupakan
+                        indikator visual berbasis pengolahan citra dan bukan pengganti standar audit struktural jalan
+                        resmi seperti Pavement Condition Index (PCI).
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- LIGHTBOX PRATINJAU TAHAPAN -->
+<div class="lightbox" id="stageLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+        <div class="lightbox-head">
+            <strong id="lightboxTitle">Pratinjau Tahapan</strong>
+            <button type="button" id="closeLightbox" class="icon-btn" aria-label="Tutup pratinjau">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <img id="lightboxImage" alt="Pratinjau tahapan pengolahan citra">
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
